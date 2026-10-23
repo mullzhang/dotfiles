@@ -21,6 +21,7 @@ raw_args = true
 
 [tasks.specstory-clean]
 description = "Clean SpecStory markdown exports"
+dir = "{{ cwd }}"
 run = "python ~/dotfiles/scripts/specstory_clean.py"
 raw_args = true
 
