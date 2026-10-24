@@ -8,6 +8,9 @@ from pathlib import Path
 
 TOOL_USE_RE = re.compile(r'<tool-use\b[^>]*>.*?</tool-use>\s*', re.DOTALL)
 THINK_RE = re.compile(r'<think><details>.*?</details></think>\s*', re.DOTALL)
+MESSAGE_HEADER_RE = re.compile(
+    r'^_\*\*([A-Za-z][A-Za-z0-9_-]*)[^\n]*\*\*_[ \t]*$', re.MULTILINE
+)
 EMPTY_AGENT_HEADER_RE = re.compile(
     r'^_\*\*Agent[^\n]*\*\*_\n[ \t\r\n]*(?=(?:_\*\*(?:Agent|User)[^\n]*\*\*_|---\n|\Z))',
     re.MULTILINE,
@@ -15,9 +18,29 @@ EMPTY_AGENT_HEADER_RE = re.compile(
 EXCESS_BLANKS_RE = re.compile(r'\n{4,}')
 
 
+def remove_intermediate_agent_messages(text: str) -> str:
+    headers = list(MESSAGE_HEADER_RE.finditer(text))
+    removed_spans = [
+        (current.start(), following.start())
+        for current, following in zip(headers, headers[1:])
+        if current.group(1) == 'Agent' and following.group(1) == 'Agent'
+    ]
+    if not removed_spans:
+        return text
+
+    parts = []
+    cursor = 0
+    for start, end in removed_spans:
+        parts.append(text[cursor:start])
+        cursor = end
+    parts.append(text[cursor:])
+    return ''.join(parts)
+
+
 def clean_markdown(text: str) -> str:
     text = TOOL_USE_RE.sub('', text)
     text = THINK_RE.sub('', text)
+    text = remove_intermediate_agent_messages(text)
 
     previous = None
     while previous != text:
