@@ -41,6 +41,9 @@ alias tf=terraform
 # obsidian
 alias obs='open -a Obsidian'
 
+# excel in other process
+alias excel='open -n -a Microsoft\ Excel'
+
 # rust
 export PATH="$HOME/.cargo/bin:$PATH"
 
@@ -364,3 +367,8 @@ macwinzip() {
 
   open -a MacWinZipper -- "$@"
 }
+
+# Added by LM Studio CLI (lms)
+export PATH="$PATH:/Users/mull/.lmstudio/bin"
+# End of LM Studio CLI section
+
