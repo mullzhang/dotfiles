@@ -286,6 +286,45 @@ peco-mise () {
 zle -N peco-mise
 bindkey '^T' peco-mise
 
+# motteta with peco
+function peco-motteta() {
+    setopt localoptions pipefail
+    local records_json candidates selected_id
+    records_json="$(motteta list --json)" || return
+    candidates="$(print -r -- "$records_json" | jq -r '
+        .records[] | . as $record |
+        [
+            .book.title,
+            (.book.authors | join(", ")),
+            ({"print": "Print", "digital": "Digital", "unknown": "Unknown"}[.book.format]),
+            (.source.name // "Unknown"),
+            (.acquired_on // "Unknown")
+        ] | map(gsub("[[:cntrl:]]"; " ")) | join(" / ") + "\u0000" + $record.id
+    ')" || return
+    if [[ -z "$candidates" ]]; then
+        print 'No registered books.'
+        return 0
+    fi
+    selected_id="$(print -r -- "$candidates" | peco --null --on-cancel success --prompt 'motteta >' --query "${1:-${LBUFFER:-}}")" || return
+    if [[ -n "$selected_id" ]]; then
+        if [[ "$selected_id" == *$'\n'* ]]; then
+            print -u2 'Select one book.'
+            return 1
+        fi
+        if [[ -n "${WIDGET:-}" ]]; then
+            BUFFER="motteta show ${(q)selected_id}"
+            zle accept-line
+        else
+            motteta show "$selected_id"
+        fi
+    elif [[ -n "${WIDGET:-}" ]]; then
+        zle redisplay
+    fi
+}
+
+zle -N peco-motteta
+bindkey '^X^M' peco-motteta
+
 # Create a GitHub repository, clone it with ghq, and cd into it.
 #
 # Usage:
