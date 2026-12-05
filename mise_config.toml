@@ -3,6 +3,15 @@ node = "latest"
 python = "latest"
 uv = "latest"
 
+# "github:Niko1221/Strata" = {
+#     version = "latest",
+#     asset_pattern = "strata-control-*-macos-arm64.tar.gz"
+# }
+
+[tools."github:Niko1221/Strata"]
+version = "latest"
+asset_pattern = "strata-control-*-macos-arm64.tar.gz"
+
 [tasks.ccn]
 description = "Output complexity CSV rows filtered by threshold argument"
 run = "bash ~/dotfiles/scripts/ccn.sh"
