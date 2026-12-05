@@ -122,10 +122,23 @@ function google() {
 bindkey -e
 
 # history with peco
-# tac: https://formulae.brew.sh/formula/coreutils
 # peco: https://formulae.brew.sh/formula/peco
 function peco-history() {
-    BUFFER=`history -n 1 | tac  | awk '!a[$0]++' | peco`
+    emulate -L zsh
+    zmodload zsh/parameter || return
+    local selected event cmd
+    local -A seen
+    selected=$(
+        for event in ${(Onk)history}; do
+            cmd=${history[$event]}
+            [[ -n ${seen[$cmd]} ]] && continue
+            seen[$cmd]=1
+            print -r -- "$event"$'\t'"${(V)cmd}"
+        done | peco
+    ) || return
+    [[ -n $selected ]] || return
+    event=${selected%%$'\t'*}
+    BUFFER=${history[$event]}
     CURSOR=$#BUFFER
     zle reset-prompt
 }
