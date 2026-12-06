@@ -6,6 +6,10 @@ fi
 # local file
 [ -f ~/dotfiles/local/zshrc ] && source ~/dotfiles/local/zshrc
 
+if (( $+commands[mise] && ! $+functions[mise] )); then
+  eval "$(mise activate zsh)"
+fi
+
 # Alias
 alias ls="ls -aG"
 alias rm="rm -i"
