@@ -1,9 +1,59 @@
+#!/usr/bin/env bash
+set -eu
+
+if [[ $# -gt 1 || ( $# -eq 1 && $1 != --with-apm ) ]]; then
+  echo "Usage: bash setup.sh [--with-apm]" >&2
+  exit 2
+fi
+
+repo_dir=$(cd "$(dirname "$0")" && pwd -P)
+if [[ ! -e ~/dotfiles && ! -L ~/dotfiles ]]; then
+  ln -s "$repo_dir" ~/dotfiles
+elif [[ ! ~/dotfiles -ef "$repo_dir" ]]; then
+  echo "Expected ~/dotfiles to point to $repo_dir" >&2
+  exit 1
+fi
+
+macos=$(uname -s)
+if [[ $macos == Darwin ]]; then
+  if ! command -v brew >/dev/null; then
+    brew_bin=/opt/homebrew/bin/brew
+    if [[ $(uname -m) == x86_64 ]]; then
+      brew_bin=/usr/local/bin/brew
+    fi
+    if [[ ! -x $brew_bin ]]; then
+      installer=$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)
+      /bin/bash -c "$installer"
+    fi
+    eval "$("$brew_bin" shellenv bash)"
+  fi
+  brew bundle --no-upgrade --file "$repo_dir/homebrew/Brewfile"
+fi
+
+# Prezto
+zsh_dir="${ZDOTDIR:-$HOME}"
+prezto_dir="$zsh_dir/.zprezto"
+if [ ! -f "$prezto_dir/init.zsh" ]; then
+  git clone --recursive https://github.com/sorin-ionescu/prezto.git "$prezto_dir" || exit 1
+elif [ ! -f "$prezto_dir/modules/prompt/functions/prompt_pure_setup" ]; then
+  git -C "$prezto_dir" submodule update --init --recursive || exit 1
+fi
+if [ ! -e "$zsh_dir/.zpreztorc" ] && [ ! -L "$zsh_dir/.zpreztorc" ]; then
+  ln -s "$HOME/dotfiles/.zpreztorc" "$zsh_dir/.zpreztorc" || exit 1
+fi
+
 # plug.vim
-curl -fLo ~/.vim/autoload/plug.vim --create-dirs \
-    https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
+if [[ ! -s ~/.vim/autoload/plug.vim ]]; then
+  mkdir -p ~/.vim/autoload
+  plug_tmp=$(mktemp "$HOME/.vim/autoload/plug.vim.XXXXXX")
+  curl -fsSL -o "$plug_tmp" https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
+  mv "$plug_tmp" ~/.vim/autoload/plug.vim
+fi
 
 # tmux
-git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
+if [[ ! -f ~/.tmux/plugins/tpm/tpm ]]; then
+  git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
+fi
 touch ~/.tmux/.tmux.local.conf
 
 # symbolic links
@@ -66,7 +116,18 @@ if [ ! -f ~/dotfiles/local/mise.toml ]; then
     > ~/dotfiles/local/mise.toml
 fi
 
-ln -sf ~/dotfiles/.zshrc ~/.zshrc
+backup_dir=
+for config in "$zsh_dir/.zshrc" "$HOME/.gitconfig"; do
+  if [[ -f $config && ! $config -ef "$repo_dir/${config##*/}" ]]; then
+    if [[ -z $backup_dir ]]; then
+      backup_dir=$(mktemp -d "$HOME/dotfiles-backup.XXXXXX")
+      echo "Saving existing shell and Git configuration in $backup_dir"
+    fi
+    cp -pL "$config" "$backup_dir/"
+  fi
+done
+
+ln -sf ~/dotfiles/.zshrc "$zsh_dir/.zshrc"
 ln -sf ~/dotfiles/.tmux.conf ~/.tmux.conf
 ln -sf ~/dotfiles/.vimrc ~/.vimrc
 ln -sf ~/dotfiles/.gitconfig ~/.gitconfig
@@ -75,7 +136,9 @@ ln -sf ~/dotfiles/.mmcp.json ~/.mmcp.json
 ln -sf ~/dotfiles/mise_config.toml ~/.config/mise/config.toml
 ln -sf ~/dotfiles/local/mise.toml ~/.config/mise/conf.d/local.toml
 ln -sf ~/dotfiles/matplotlib/stylelib/my_setting.mplstyle ~/.matplotlib/stylelib/my_setting.mplstyle
-ln -sfn ~/.agents/skills ~/.codex/skills
+if [[ ! -d ~/.codex/skills || -L ~/.codex/skills ]]; then
+  ln -sfn ~/.agents/skills ~/.codex/skills
+fi
 
 for file in apm.yml config.json marketplaces.json; do
   if [ -f "$HOME/dotfiles/local/apm/$file" ]; then
@@ -90,3 +153,12 @@ if [ -f "$HOME/dotfiles/local/apm/apm.lock.yaml" ]; then
 elif [ -f "$HOME/dotfiles/apm/apm.lock.yaml" ]; then
   ln -sf "$HOME/dotfiles/apm/apm.lock.yaml" "$HOME/.apm/apm.lock.yaml"
 fi
+
+if [[ $macos == Darwin ]]; then
+  (cd "$HOME" && mise install)
+fi
+if [[ ${1:-} == --with-apm ]]; then
+  bash "$repo_dir/scripts/apm_sync.sh"
+fi
+
+echo "Setup complete. Run 'exec zsh -l' to load the configuration."

@@ -1,0 +1,2 @@
+source "${ZDOTDIR:-$HOME}/.zprezto/runcoms/zpreztorc"
+zstyle ':prezto:module:prompt' theme 'pure'

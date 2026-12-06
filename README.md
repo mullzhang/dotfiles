@@ -1,5 +1,24 @@
 # dotfiles
 
+## Set up a Mac
+
+From the cloned repository on an Apple Silicon Mac, run:
+
+```sh
+bash setup.sh
+exec zsh -l
+```
+
+Setup links the checkout at `~/dotfiles`, installs Homebrew if needed, and applies
+the full `homebrew/Brewfile`, including desktop apps. It installs Prezto with the
+Pure prompt on a fresh account, links the shared configuration, and runs
+`mise install` for the configured tools. Homebrew or app installers may prompt
+for administrator access. GitHub SSH keys and app sign-ins are configured per account.
+
+Setup backs up existing `.zshrc` and `.gitconfig` files before replacing them.
+Keep machine-specific settings in `local/zshrc` and `local/gitconfig`.
+Use `bash setup.sh --with-apm` to deploy APM skills too.
+
 ## Scripts and tasks
 
 Keep script addition cheap.
