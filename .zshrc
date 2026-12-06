@@ -17,7 +17,13 @@ alias mkdir="mkdir -p"
 alias g=git
 
 # github cli
-eval "$(gh completion -s zsh)"
+if (( $+commands[gh] )); then
+  if (( ! $+functions[compdef] )); then
+    autoload -Uz compinit
+    compinit
+  fi
+  eval "$(gh completion -s zsh)"
+fi
 
 # Docker
 # Ref. https://qiita.com/kulikala/items/f736629497a974ca82cb
