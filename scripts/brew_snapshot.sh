@@ -8,29 +8,34 @@ case "$mode" in
 esac
 
 directory=$(cd "$(dirname "$0")/../homebrew" && pwd)
-excluded=()
-while IFS= read -r name || [[ -n $name ]]; do
-  [[ -n $name ]] || continue
-  if [[ ! $name =~ ^[a-z0-9][a-z0-9@+._/-]*$ ]]; then
-    echo "Invalid cask name in excluded-casks.txt: $name" >&2
-    exit 1
-  fi
-  excluded+=("$name")
-done < "$directory/excluded-casks.txt"
-
 workdir=$(mktemp -d "$directory/.snapshot.XXXXXX")
 trap 'rm -rf "$workdir"' EXIT
 file="$workdir/Brewfile"
+exclusions="$workdir/exclusions"
+: > "$exclusions"
+for kind in formulae casks; do
+  directive=brew
+  [[ $kind != casks ]] || directive=cask
+  list="$directory/excluded-$kind.txt"
+  while IFS= read -r name || [[ -n $name ]]; do
+    [[ -n $name ]] || continue
+    if [[ ! $name =~ ^[a-z0-9][a-z0-9@+._/-]*$ ]]; then
+      echo "Invalid package name in $list: $name" >&2
+      exit 1
+    fi
+    printf '%s "%s"\n' "$directive" "$name" >> "$exclusions"
+  done < "$list"
+done
+
 if [[ $mode == dump ]]; then
   brew bundle dump --formula --cask --file "$file"
-  if (( ${#excluded[@]} )); then
-    brew bundle remove --cask --file "$file" "${excluded[@]}"
-  fi
-  mv "$file" "$directory/Brewfile"
+  # Dumped entries may include options after the package name.
+  awk -F, 'FILENAME == ARGV[1] { excluded[$0] = 1; next } !($1 in excluded)' \
+    "$exclusions" "$file" > "$workdir/shared"
+  mv "$workdir/shared" "$directory/Brewfile"
 else
   cp "$directory/Brewfile" "$file"
-  for name in "${excluded[@]}"; do
-    printf '\ncask "%s"\n' "$name" >> "$file"
-  done
+  printf '\n' >> "$file"
+  cat "$exclusions" >> "$file"
   brew bundle cleanup --formula --cask --file "$file" --force
 fi
