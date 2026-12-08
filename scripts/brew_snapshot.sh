@@ -2,10 +2,11 @@
 set -e
 
 mode=${1:-}
-case "$mode" in
-  dump|cleanup) ;;
-  *) echo "Usage: $0 dump|cleanup" >&2; exit 2 ;;
-esac
+if [[ $mode != cleanup && ! ( $mode == dump && $# == 1 ) ]]; then
+  echo "Usage: $0 dump | cleanup [brew bundle cleanup options...]" >&2
+  exit 2
+fi
+shift
 
 directory=$(cd "$(dirname "$0")/../homebrew" && pwd)
 workdir=$(mktemp -d "$directory/.snapshot.XXXXXX")
@@ -37,5 +38,5 @@ else
   cp "$directory/Brewfile" "$file"
   printf '\n' >> "$file"
   cat "$exclusions" >> "$file"
-  brew bundle cleanup --formula --cask --file "$file" --force
+  brew bundle cleanup --formula --cask --file "$file" "$@"
 fi

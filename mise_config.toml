@@ -79,8 +79,9 @@ description = "Update homebrew/Brewfile with Homebrew formulae and casks only"
 run = "bash ~/dotfiles/scripts/brew_snapshot.sh dump"
 
 [tasks.brew-cleanup]
-description = "Uninstall Homebrew formulae and casks not in homebrew/Brewfile"
+description = "Run Homebrew bundle cleanup with machine-specific exclusions"
 run = "bash ~/dotfiles/scripts/brew_snapshot.sh cleanup"
+raw_args = true
 
 [tasks.apm-install-local]
 description = "Install an APM dependency into local APM config"

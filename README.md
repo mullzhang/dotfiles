@@ -100,7 +100,9 @@ mise run brew-cleanup
 
 `brew-apply` and `brew-check` use `--no-upgrade`, so outdated packages do not
 make the snapshot fail. Use normal Homebrew upgrade commands when you want to
-update installed packages. `brew-cleanup` uninstalls extra formulae and casks.
+update installed packages. `mise run brew-cleanup` uses Homebrew's normal
+confirmation prompt in an interactive terminal. To skip confirmation, run
+`mise run brew-cleanup -- --force`.
 List machine-specific formulae in `homebrew/excluded-formulae.txt` and casks
 in `homebrew/excluded-casks.txt`, one name per line as written in the Brewfile. `brew-dump` omits them and `brew-cleanup` keeps installed copies. On a Mac
 that needs ESET, run `brew install --cask eset-cyber-security` once.
