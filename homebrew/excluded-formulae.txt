@@ -4,3 +4,7 @@ osv-scanner
 marp-cli
 multitail
 repomix
+davide-troiani/moeshift/moeshift
+ffmpeg
+incoai/tap/splash
+yt-dlp

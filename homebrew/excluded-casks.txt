@@ -12,3 +12,11 @@ codex-app
 affinity-photo
 copilot-cli
 adobe-acrobat-reader
+antigravity
+antigravity-cli
+antigravity-ide
+grok-bot
+grok-build
+gstreamer-runtime
+iina
+tailscale-app

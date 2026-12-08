@@ -1,76 +1,158 @@
+# Codec library for encoding and decoding AV1 video streams
 brew "aom"
+# Cloudflare Tunnel client (formerly Argo Tunnel)
 brew "cloudflared"
+# Conventional Commits toolbox
 brew "cocogitto"
+# Container runtimes on MacOS (and Linux) with minimal setup
 brew "colima"
+# GNU File, Shell, and Text utilities
 brew "coreutils"
+# General-purpose data compression with high compression ratio
 brew "xz"
+# Get a file from an HTTP, HTTPS or FTP server
 brew "curl"
-brew "docker"
+# Pack, ship and run any application as a lightweight container
+brew "docker", link: false
+# Isolated development environments using Docker
 brew "docker-compose"
+# New file format for still image compression
 brew "jpeg-xl"
+# GitHub command-line tool
 brew "gh"
+# Library for JPEG-2000 image manipulation
 brew "openjpeg"
+# OCR (Optical Character Recognition) engine
 brew "tesseract"
+# Interpreter for PostScript and PDF
 brew "ghostscript"
+# Remote repository management made easy
 brew "ghq"
+# Distributed revision control system
 brew "git"
+# Blazing fast terminal-ui for git written in rust
 brew "gitui"
+# Graph visualization software from AT&T and Bell Labs
 brew "graphviz"
+# Client library for huggingface.co hub
+brew "hf"
+# Improved top (interactive process viewer)
 brew "htop"
+# Tools and libraries to manipulate images in select formats
 brew "imagemagick"
+# Lightweight and flexible command-line JSON processor
 brew "jq"
+# Terminal Markdown previewer with a GUI-like experience
+brew "leaf-markdown-viewer"
+# Fast, distributed, high performance gradient boosting framework
 brew "lightgbm"
+# Mac App Store command-line interface
 brew "mas"
+# Polyglot runtime manager (asdf rust clone)
 brew "mise"
+# Create, run, and share large language models (LLMs)
+brew "ollama"
+# Simplistic interactive filtering tool
 brew "peco"
+# PDF rendering library (based on the xpdf-3.0 code base)
 brew "poppler"
+# Command-line tool for managing long-running shell commands
 brew "pueue"
+# Reattach process (e.g., tmux) to background
 brew "reattach-to-user-namespace"
+# Safe, concurrent, practical language
 brew "rust"
+# Experimental Rust compiler front-end for IDEs
 brew "rust-analyzer"
+# TUI to view and query tabular files (CSV,TSV, Parquet, etc.)
 brew "tabiew"
+# Free software distribution for the TeX typesetting system
 brew "texlive"
+# Terminal multiplexer
 brew "tmux"
+# Display directories as trees (with optional color/HTML output)
 brew "tree"
+# Vi 'workalike' with many additional features
 brew "vim"
+# Internet file retriever
 brew "wget"
+# JavaScript package manager
 brew "yarn"
+# Fish-like fast/unobtrusive autosuggestions for zsh
 brew "zsh-autosuggestions"
+# Fish shell like syntax highlighting for zsh
 brew "zsh-syntax-highlighting"
-brew "k1low/tap/mo"
-brew "microsoft/apm/apm"
-brew "specstoryai/tap/specstory"
+# mo is a Markdown viewer that opens .md files in a browser.
+brew "k1low/tap/mo", trusted: true
+# Agent Package Manager (APM): The NPM for AI-Native Development
+brew "microsoft/apm/apm", trusted: true
+# A claude code wrapper that saves your conversation history to markdown
+brew "specstoryai/tap/specstory", trusted: true
+# Password manager that keeps all passwords secure behind one password
 cask "1password"
+# Command-line interface for 1Password
 cask "1password-cli"
+# Application launcher and productivity software
 cask "alfred@4"
+# Application uninstaller
 cask "appcleaner"
+# OpenAI's official ChatGPT desktop app
 cask "chatgpt"
+# Anthropic's official Claude AI desktop app
 cask "claude"
+# Terminal-based AI coding assistant
 cask "claude-code"
+# OpenAI's coding agent that runs in your terminal
 cask "codex"
+# Server and cloud storage browser
 cask "cyberduck"
+# Drivers for DisplayLink docks, adapters and monitors
 cask "displaylink"
+# App to build and share containerised applications and microservices
 cask "docker-desktop"
+# Online diagram software
 cask "drawio"
+# Client for the Dropbox cloud storage service
 cask "dropbox"
+# Hack patched with Nerd Fonts developer icons
 cask "font-hack-nerd-font"
+# Web browser
 cask "google-chrome"
+# Client for the Google Drive storage service
 cask "google-drive"
+# Japanese input software
 cask "google-japanese-ime"
+# Desktop automation application
 cask "hammerspoon"
+# Vector graphics editor
 cask "inkscape"
+# Terminal emulator as alternative to Apple's Terminal app
 cask "iterm2"
+# Keyboard customiser
 cask "karabiner-elements"
+# Free cross-platform office suite, fresh version
 cask "libreoffice"
+# Scanner app for math and science
 cask "mathpix-snipping-tool"
+# AI-powered translator
 cask "nani"
+# Knowledge base that works on top of a local folder of plain text Markdown files
 cask "obsidian"
+# Cloud storage client
 cask "onedrive"
+# PDF reader and note-taking application
 cask "skim"
+# Team communication and collaboration software
 cask "slack"
+# CSV file editor
 cask "table-tool"
+# Native GUI tool for relational databases
 cask "tableplus"
+# Unpacks archive files
 cask "the-unarchiver"
+# Open-source code editor
 cask "visual-studio-code"
+# Video communication and virtual meeting platform
 cask "zoom"
+# Collect, organise, cite, and share research sources
 cask "zotero"
