@@ -2,16 +2,15 @@ eset-cyber-security
 microsoft-word
 microsoft-excel
 microsoft-powerpoint
+microsoft-edge
+microsoft-app
+microsoft-teams
 lm-studio
+google-gemini
 gcloud-cli
-ngrok
-quarto
 kamillobinski/thock/thock
-discord
 codex-app
-affinity-photo
-copilot-cli
-adobe-acrobat-reader
+affinity
 antigravity
 antigravity-cli
 antigravity-ide
@@ -22,3 +21,4 @@ iina
 tailscale-app
 ollama-app
 unsloth
+macwinzipper

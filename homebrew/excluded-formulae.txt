@@ -1,11 +1,9 @@
-treemd
-eugene1g/safehouse/agent-safehouse
 osv-scanner
-marp-cli
-multitail
-repomix
 davide-troiani/moeshift/moeshift
 ffmpeg
 incoai/tap/splash
 yt-dlp
 jpeg-xl
+awscli
+dvc
+rustup
