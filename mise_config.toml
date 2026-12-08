@@ -74,6 +74,10 @@ run = "brew bundle --no-upgrade --file ~/dotfiles/homebrew/Brewfile"
 description = "Check whether Homebrew snapshot is satisfied"
 run = "brew bundle check --no-upgrade --file ~/dotfiles/homebrew/Brewfile"
 
+[tasks.brew-unlisted]
+description = "List installed formulae requested explicitly and casks missing from the shared Brewfile"
+run = "python3 ~/dotfiles/scripts/brew_unlisted.py"
+
 [tasks.brew-dump]
 description = "Update homebrew/Brewfile with Homebrew formulae and casks only"
 run = "bash ~/dotfiles/scripts/brew_snapshot.sh dump"

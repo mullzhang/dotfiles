@@ -94,9 +94,13 @@ Apply or update the snapshot through mise:
 ```sh
 mise run brew-apply
 mise run brew-check
+mise run brew-unlisted
 mise run brew-dump
 mise run brew-cleanup
 ```
+
+`brew-unlisted` lists explicitly installed formulae and all installed casks
+absent from the shared Brewfile, including packages on the exclusion lists.
 
 `brew-apply` and `brew-check` use `--no-upgrade`, so outdated packages do not
 make the snapshot fail. Use normal Homebrew upgrade commands when you want to
