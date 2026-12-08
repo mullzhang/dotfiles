@@ -30,9 +30,15 @@ done
 
 if [[ $mode == dump ]]; then
   brew bundle dump --formula --cask --file "$file"
-  # Dumped entries may include options after the package name.
-  awk -F, 'FILENAME == ARGV[1] { excluded[$0] = 1; next } !($1 in excluded)' \
-    "$exclusions" "$file" > "$workdir/shared"
+  # Homebrew writes description lines immediately before the entry they describe.
+  awk -F, '
+    FILENAME == ARGV[1] { excluded[$0] = 1; next }
+    /^#/ { description = description $0 "\n"; next }
+    {
+      if (!($1 in excluded)) printf "%s%s\n", description, $0
+      description = ""
+    }
+  ' "$exclusions" "$file" > "$workdir/shared"
   mv "$workdir/shared" "$directory/Brewfile"
 else
   cp "$directory/Brewfile" "$file"
