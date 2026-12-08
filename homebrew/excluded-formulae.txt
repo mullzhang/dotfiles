@@ -8,3 +8,4 @@ davide-troiani/moeshift/moeshift
 ffmpeg
 incoai/tap/splash
 yt-dlp
+jpeg-xl

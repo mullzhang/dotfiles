@@ -20,3 +20,5 @@ grok-build
 gstreamer-runtime
 iina
 tailscale-app
+ollama-app
+unsloth

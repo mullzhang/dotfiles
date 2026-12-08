@@ -16,8 +16,6 @@ brew "curl"
 brew "docker", link: false
 # Isolated development environments using Docker
 brew "docker-compose"
-# New file format for still image compression
-brew "jpeg-xl"
 # GitHub command-line tool
 brew "gh"
 # Library for JPEG-2000 image manipulation
@@ -66,6 +64,8 @@ brew "rust"
 brew "rust-analyzer"
 # TUI to view and query tabular files (CSV,TSV, Parquet, etc.)
 brew "tabiew"
+# Easiest, most secure way to use WireGuard and 2FA
+brew "tailscale", restart_service: :changed
 # Free software distribution for the TeX typesetting system
 brew "texlive"
 # Terminal multiplexer
