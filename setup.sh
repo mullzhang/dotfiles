@@ -14,6 +14,14 @@ elif [[ ! ~/dotfiles -ef "$repo_dir" ]]; then
   exit 1
 fi
 
+mise_local_source="$HOME/dotfiles/local/mise.toml"
+mise_local_link="$HOME/.config/mise/config.local.toml"
+if [[ -e $mise_local_link || -L $mise_local_link ]] &&
+   [[ ! -L $mise_local_link || $(readlink "$mise_local_link") != "$mise_local_source" ]]; then
+  echo "Refusing to replace $mise_local_link. Move it aside and merge your settings into $mise_local_source." >&2
+  exit 1
+fi
+
 macos=$(uname -s)
 if [[ $macos == Darwin ]]; then
   if ! command -v brew >/dev/null; then
@@ -57,7 +65,7 @@ fi
 touch ~/.tmux/.tmux.local.conf
 
 # symbolic links
-mkdir -p ~/.agents/skills ~/.apm ~/.codex ~/.config/git ~/.config/mise ~/.config/mise/conf.d ~/.matplotlib/stylelib
+mkdir -p ~/.agents/skills ~/.apm ~/.codex ~/.config/git ~/.config/mise ~/.matplotlib/stylelib
 mkdir -p ~/dotfiles/local ~/dotfiles/local/apm
 
 if [ ! -f ~/dotfiles/local/zshrc ]; then
@@ -106,14 +114,14 @@ if [ ! -f ~/dotfiles/local/latexmkrc ]; then
     > ~/dotfiles/local/latexmkrc
 fi
 
-if [ ! -f ~/dotfiles/local/mise.toml ]; then
+if [ ! -f "$mise_local_source" ]; then
   printf '%s\n' \
     '# Machine-specific mise settings.' \
     '' \
     '# [env]' \
     '# PROJECT_ROUTES_CONFIG = "{{env.HOME}}/path/to/project-routes.yaml"' \
     '# GMEET_RECORDINGS_DIR = "{{env.HOME}}/path/to/Meet Recordings"' \
-    > ~/dotfiles/local/mise.toml
+    > "$mise_local_source"
 fi
 
 backup_dir=
@@ -134,7 +142,14 @@ ln -sf ~/dotfiles/.gitconfig ~/.gitconfig
 ln -sf ~/dotfiles/.gitignore_global ~/.config/git/ignore
 ln -sf ~/dotfiles/.mmcp.json ~/.mmcp.json
 ln -sf ~/dotfiles/mise_config.toml ~/.config/mise/config.toml
-ln -sf ~/dotfiles/local/mise.toml ~/.config/mise/conf.d/local.toml
+if [[ ! -L $mise_local_link ]]; then
+  ln -s "$mise_local_source" "$mise_local_link"
+fi
+# Remove only the link created by earlier versions of setup.sh.
+legacy_mise_link="$HOME/.config/mise/conf.d/local.toml"
+if [[ -L $legacy_mise_link && $(readlink "$legacy_mise_link") == "$mise_local_source" ]]; then
+  unlink "$legacy_mise_link"
+fi
 ln -sf ~/dotfiles/matplotlib/stylelib/my_setting.mplstyle ~/.matplotlib/stylelib/my_setting.mplstyle
 if [[ ! -d ~/.codex/skills || -L ~/.codex/skills ]]; then
   ln -sfn ~/.agents/skills ~/.codex/skills

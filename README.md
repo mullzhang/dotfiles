@@ -126,8 +126,10 @@ local/latexmkrc
 local/mise.toml
 ```
 
-`setup.sh` links `local/mise.toml` to `~/.config/mise/conf.d/local.toml` so it
-is loaded as a global mise override. Prefer `local/zshrc` for machine-specific
+`setup.sh` links `local/mise.toml` to `~/.config/mise/config.local.toml` so
+machine-specific settings take precedence over the shared `mise_config.toml`.
+It also removes the old `~/.config/mise/conf.d/local.toml` symlink if it points
+to `~/dotfiles/local/mise.toml`. Prefer `local/zshrc` for machine-specific
 environment variables consumed by tasks.
 
 ## APM
