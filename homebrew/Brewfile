@@ -106,8 +106,6 @@ cask "claude-code"
 cask "codex"
 # Server and cloud storage browser
 cask "cyberduck"
-# Drivers for DisplayLink docks, adapters and monitors
-cask "displaylink"
 # App to build and share containerised applications and microservices
 cask "docker-desktop"
 # Online diagram software

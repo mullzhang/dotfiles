@@ -22,3 +22,5 @@ tailscale-app
 ollama-app
 unsloth
 macwinzipper
+displaylink
+opencode
