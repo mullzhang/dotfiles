@@ -27,3 +27,4 @@ opencode
 saffsanity/sill/sill
 claude
 claude-code
+milind-soni/openmausbot/openmausbot
