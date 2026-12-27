@@ -25,3 +25,5 @@ macwinzipper
 displaylink
 opencode
 saffsanity/sill/sill
+claude
+claude-code
